@@ -5,7 +5,8 @@ import CustomThemeProvider from '../../ui/themeProvider/ThemeProvider';
 import SimpleSingleLineChart from './SimpleSingleLineChart';
 
 // 🎯 فرض کریں کہ آپ کے اصل تھیمز یہاں سے امپورٹ ہو رہے ہیں
-import { LightTheme, DarkTheme } from '../../themes/index'; 
+import { darkTheme,lightTheme} from '../../ui/themes/index'
+
 
 // ----------------------------------------------------
 // 📊 Dummy Data (فرض کریں کہ آپ کے پاس 'month' اور 'sales' کیز ہیں)
@@ -49,9 +50,9 @@ export default {
 
 // 1. Light Mode Story
 const Template = (args) => (
-  <CustomThemeProvider theme={LightTheme}>
+
     <SimpleSingleLineChart {...args} />
-  </CustomThemeProvider>
+
 );
 
 export const LightModeTrend = Template.bind({});
@@ -65,9 +66,9 @@ LightModeTrend.parameters = {
 
 // 2. Dark Mode Story (Main Visual Appeal)
 const DarkTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
+
     <SimpleSingleLineChart {...args} />
-  </CustomThemeProvider>
+
 );
 
 export const DarkModeTrend = DarkTemplate.bind({});
@@ -80,9 +81,9 @@ DarkModeTrend.parameters = {
 
 // 3. Error State Story
 const ErrorTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
-    <SimpleSingleLineChart propData={[]} /> {/* Empty array to trigger error handling */}
-  </CustomThemeProvider>
+
+    <SimpleSingleLineChart propData={[]} /> 
+ 
 );
 
 export const DataErrorState = ErrorTemplate.bind({});

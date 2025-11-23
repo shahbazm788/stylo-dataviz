@@ -3,7 +3,8 @@
 import React from 'react';
 import CustomThemeProvider from '../../ui/themeProvider/ThemeProvider'; 
 import ModernPieChart from './ModernPieChart';
-import { LightTheme, DarkTheme } from '../../ui/themeProvider/themes'; 
+import { darkTheme,lightTheme} from '../../ui/themes/index'
+
 
 // ----------------------------------------------------
 // 📊 Dummy Data (5 slices)
@@ -49,7 +50,7 @@ export default {
 
 // 1. Dark Mode Story (Focusing on the main design)
 const DarkTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
+  <CustomThemeProvider theme={darkTheme}>
     <ModernPieChart {...args} />
   </CustomThemeProvider>
 );
@@ -65,7 +66,7 @@ DarkModeDistribution.parameters = {
 
 // 2. Light Mode Story
 const Template = (args) => (
-  <CustomThemeProvider theme={LightTheme}>
+  <CustomThemeProvider theme={lightTheme}>
     <ModernPieChart {...args} />
   </CustomThemeProvider>
 );
@@ -81,7 +82,7 @@ LightModeDistribution.parameters = {
 
 // 3. Error State Story
 const ErrorTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
+  <CustomThemeProvider theme={darkTheme}>
     <ModernPieChart propData={[]} /> {/* Empty array to trigger error */}
   </CustomThemeProvider>
 );

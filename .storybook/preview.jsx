@@ -1,43 +1,67 @@
 /** @type { import('@storybook/react-vite').Preview } */
 import React from 'react';
 
-// 🎯 1. اپنے تھیم پرووائیڈر اور تھیمز کو امپورٹ کریں۔
-// راہیں (paths) درست کریں تاکہ وہ root directory سے درست ہوں۔
-import CustomThemeProvider from '../src/ui/themeProvider/ThemeProvider'; 
-import { DarkTheme } from '../src/ui/themeProvider/themes'; 
+// 🎯 دونوں تھیمز کو امپورٹ کریں (پاتھ درست ہونا چاہیے!)
+import CustomThemeProvider from '../src/ui/themeProvider/ThemeProvider.jsx';
+import { darkTheme, lightTheme } from '../src/ui/themes/index.js'; 
 
 
-// 2. Decorator: ہر کہانی کو CustomThemeProvider میں لپیٹنے کے لیے
+// تھیمز کا میپ (map)
+const THEMES = {
+  dark: darkTheme,
+  light: lightTheme,
+};
+
+// 2. Decorator: اب یہ Globals سے تھیم اٹھائے گا
 export const decorators = [
-  (Story) => (
-    <CustomThemeProvider theme={DarkTheme}> 
-      {/* ہم یہاں Storybook کا پس منظر (background) بھی سیٹ کر رہے ہیں تاکہ ڈارک تھیم نظر آئے */}
-      <div style={{ padding: '20px', minHeight: '100vh', background: DarkTheme.background || '#111827' }}>
-        <Story />
-      </div>
-    </CustomThemeProvider>
-  ),
+  (Story, context) => { 
+    // context.globals.theme سے موجودہ سلیکٹ شدہ تھیم (dark یا light) کو پکڑیں
+    const currentTheme = THEMES[context.globals.theme] || darkTheme;
+    
+    // 💡 پاتھ/امپورٹ غلط ہونے پر چیک کرنے کے لیے
+    if (!currentTheme) {
+        return <div style={{padding: '20px', color: 'red'}}>ERROR: Theme not loaded! Check paths.</div>;
+    }
+    
+    return (
+      <CustomThemeProvider theme={currentTheme}> 
+        <div 
+          style={{ 
+            padding: '20px', 
+            minHeight: '100vh', 
+            // کینوس کا پس منظر گلوبل تھیم کے مطابق سیٹ کریں
+           background: currentTheme.colors?.background?.primary || '#111827'
+          }}
+        >
+          <Story />
+        </div>
+      </CustomThemeProvider>
+    );
+  }
 ];
 
 
-// 3. Parameters: باقی سیٹ اپ
+// 3. Globals اور Parameters سیٹ کریں
 const preview = {
   parameters: {
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
-    },
-    // تھیم پر مبنی پس منظر کی سیٹنگز
-    backgrounds: {
-        default: 'dark',
-        values: [
-          { name: 'dark', value: DarkTheme.background || '#111827' },
-          { name: 'light', value: '#ffffff' },
+    // ... باقی parameters
+  },
+  globals: {
+    theme: 'dark', // ڈیفالٹ ویلیو
+  },
+  globalTypes: {
+    theme: {
+      name: 'Theme',
+      description: 'Global theme for components',
+      defaultValue: 'dark',
+      toolbar: {
+        icon: 'circlehollow',
+        items: [
+          { value: 'dark', icon: 'moon', title: 'Dark Mode' },
+          { value: 'light', icon: 'sun', title: 'Light Mode' },
         ],
-        // یہ یقینی بناتا ہے کہ Decorator میں لگایا گیا DarkTheme ڈیفالٹ کے طور پر رہے۔
-        disable: false, 
+        showName: true,
+      },
     },
   },
 };

@@ -3,7 +3,8 @@
 import React from 'react';
 import CustomThemeProvider from '../../ui/themeProvider/ThemeProvider'; 
 import SimpleScatterChart from './SimpleScatterChart';
-import { LightTheme, DarkTheme } from '../../ui/themeProvider/themes'; 
+import { darkTheme,lightTheme} from '../../ui/themes/index'
+; 
 
 // ----------------------------------------------------
 // 📊 Dummy Data (X and Y coordinates)
@@ -47,7 +48,7 @@ export default {
 
 // 1. Dark Mode Story (Main Visual Appeal)
 const DarkTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
+  <CustomThemeProvider theme={darkTheme}>
     <SimpleScatterChart {...args} />
   </CustomThemeProvider>
 );
@@ -63,7 +64,7 @@ DarkModeRelationship.parameters = {
 
 // 2. Light Mode Story
 const Template = (args) => (
-  <CustomThemeProvider theme={LightTheme}>
+  <CustomThemeProvider theme={lightTheme}>
     <SimpleScatterChart {...args} />
   </CustomThemeProvider>
 );
@@ -79,7 +80,7 @@ LightModeRelationship.parameters = {
 
 // 3. Error State Story
 const ErrorTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
+  <CustomThemeProvider theme={darkTheme}>
     <SimpleScatterChart data={[]} /> {/* Empty array to trigger error */}
   </CustomThemeProvider>
 );

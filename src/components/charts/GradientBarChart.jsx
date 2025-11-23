@@ -36,7 +36,7 @@ const AnimatedBar = styled.rect`
 const ChartWrapper = styled.div(
   ({ theme }) => css`
     width: 100%;
-    min-height: 400px;
+    height: 450px;
     border-radius: ${theme.borderRadius?.xl || "1.2rem"};
     padding: 0 10px 2rem 10px;
     background: ${theme.mode === "dark"

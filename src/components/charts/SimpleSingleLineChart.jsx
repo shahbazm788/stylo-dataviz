@@ -19,20 +19,19 @@ const fadeIn = keyframes`
 `;
 
 // ========= Styled Components (Updated for flexibility) =========
-const ChartWrapper = styled.div(
-  ({ theme }) => css`
+const ChartWrapper = styled.div`
     width: 100%;
-    min-height: 420px; /* Changed height to min-height for content flexibility */
+    height: 450px; /* Changed height to min-height for content flexibility */
     display: flex;
     flex-direction: column;
     justify-content: center; /* Center content (for loading/error) */
     align-items: center;
-    padding: ${theme.spacing?.[5] || '20px'};
-    border-radius: ${theme.borderRadius?.xl || '1.2rem'};
-    background: ${theme.mode === "dark"
+    padding: ${props => props.theme.spacing?.[5] || '20px'};
+    border-radius: ${props => props.theme.borderRadius?.xl || '1.2rem'};
+    background: ${props => props.theme.mode === "dark"
       ? "linear-gradient(145deg, #0f172a, #1e293b)"
       : "linear-gradient(145deg, #ffffff, #f1f5f9)"};
-    box-shadow: ${theme.mode === "dark"
+    box-shadow: ${props => props.theme.mode === "dark"
       ? "0 6px 20px rgba(0,0,0,0.6)"
       : "0 6px 20px rgba(0,0,0,0.1)"};
     animation: ${fadeIn} 0.5s ease-in-out;
@@ -42,11 +41,11 @@ const ChartWrapper = styled.div(
     
     h4 {
         margin-bottom: 15px;
-        color: ${theme.mode === "dark" ? "#f8fafc" : "#0f172a"};
+        color: ${props => props.theme.mode === "dark" ? "#f8fafc" : "#0f172a"};
         text-align: center;
     }
   `
-);
+;
 
 // ========= Dummy Data (Single Series) =========
 const defaultData = [

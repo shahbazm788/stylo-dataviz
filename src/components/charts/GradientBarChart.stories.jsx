@@ -4,7 +4,7 @@ import React from 'react';
 import CustomThemeProvider from '../../ui/themeProvider/ThemeProvider';
 
 import GradientBarChart from './GradientBarChart'; // آپ کا چارٹ کمپونینٹ
-import { LightTheme, DarkTheme } from '../../ui/themeProvider/themes'; // آپ کے تھیمز
+import { darkTheme,lightTheme} from '../../ui/themes/index'
 
 
 // ----------------------------------------------------
@@ -54,7 +54,7 @@ export default {
 
 // 1. Light Mode Story
 const Template = (args) => (
-  <CustomThemeProvider theme={LightTheme}>
+  <CustomThemeProvider theme={lightTheme}>
     <GradientBarChart {...args} />
   </CustomThemeProvider>
 );
@@ -70,7 +70,7 @@ LightMode.parameters = {
 
 // 2. Dark Mode Story (Your main visual appeal)
 const DarkTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
+  <CustomThemeProvider theme={darkTheme}>
     <GradientBarChart {...args} />
   </CustomThemeProvider>
 );
@@ -85,7 +85,7 @@ DarkMode.parameters = {
 
 // 3. Error State Story
 const ErrorTemplate = (args) => (
-  <CustomThemeProvider theme={DarkTheme}>
+  <CustomThemeProvider theme={darkTheme}>
     <GradientBarChart propData={[]} /> {/* Empty array to trigger error */}
   </CustomThemeProvider>
 );
