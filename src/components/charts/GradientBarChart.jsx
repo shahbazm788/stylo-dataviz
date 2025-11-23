@@ -36,12 +36,10 @@ const AnimatedBar = styled.rect`
 const ChartWrapper = styled.div(
   ({ theme }) => css`
     width: 100%;
-    height: 450px;
+    height: 550px;
     border-radius: ${theme.borderRadius?.xl || "1.2rem"};
     padding: 0 10px 2rem 10px;
-    background: ${theme.mode === "dark"
-      ? "linear-gradient(145deg, #1f2937, #111827)"
-      : "linear-gradient(145deg, #f9fafb, #e5e7eb)"};
+    background: ${theme.colors?.background?.primary || "#fff"};
     box-shadow: ${theme.shadows?.xl || "0 10px 25px rgba(0, 0, 0, 0.15)"};
     transition: all 0.5s ease-in-out;
     display: flex;

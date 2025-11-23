@@ -84,7 +84,7 @@ const NavItem = styled.div`
     color: ${props => props.theme.colors.primary.main};
   }
 
-  /* جب سائیڈ بار بند ہو تو صرف آئیکن نظر آئے */
+ 
   justify-content: ${({ isOpen }) => (isOpen ? 'flex-start' : 'center')};
 `;
 
@@ -106,7 +106,7 @@ const NavText = styled.span`
 
 const MainContentArea = styled.main`
   flex-grow: 1;
-  /* Main area sidebar ki width ke mutabiq adjust ho */
+
   margin-left: ${({ isOpen }) => (isOpen ? '260px' : '80px')};
   transition: margin-left 0.3s ease-in-out;
   margin-top: 60px;
@@ -119,9 +119,9 @@ const MainContentArea = styled.main`
 
 const MainArea = styled.div`
   padding: 1.5rem;
-  /* Charts ki spacing yahan control hogi */
+
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: ${(props) => props.columns};
   gap: 20px;
 `;
 
@@ -161,14 +161,14 @@ const DashboardLayout = ({ children }) => {
 
   return (
     <LayoutWrapper>
-        {/* Sidebar ko MainContent ke bahar rakhen */}
+       
         <Navbar />
         <Sidebar />
         
         <MainContentArea isOpen={isSidebarOpen}>
             
             <MainArea>
-                {/* Jahan aap charts render karenge */}
+             
                 {children}
             </MainArea>
         </MainContentArea>

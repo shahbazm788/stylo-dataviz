@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import styled, { keyframes, css } from "styled-components";
+import styled, { css, useTheme } from "styled-components";
 import {
   PieChart,
   Pie,
@@ -10,35 +10,28 @@ import {
 } from "recharts";
 
 // 🔹 Animations
-const fadeIn = keyframes`
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-`;
-
 
 
 // 🔹 Styled Components
 const ChartContainer = styled.div(
   ({ theme }) => css`
     width: 100%;
-    height: 420px;
+    height: 550px;
     border-radius: ${theme.borderRadius.xl};
     padding: ${theme.spacing[5]};
-    background: ${theme.mode === "dark"
-      ? "linear-gradient(145deg, #0f172a, #1e293b)"
-      : "linear-gradient(145deg, #ffffff, #f1f5f9)"};
+
     box-shadow: ${theme.mode === "dark"
       ? "0 8px 25px rgba(0,0,0,0.7)"
       : "0 8px 25px rgba(0,0,0,0.15)"};
-    animation: ${fadeIn} 0.5s ease-in-out;
+    background: ${theme.colors.background.primary};
     transition: all 0.4s ease;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
+margin-bottom: 30px;
     &:hover {
-      transform: translateY(-3px);
+    
       box-shadow: ${theme.mode === "dark"
         ? "0 12px 30px rgba(0,0,0,0.8)"
         : "0 12px 30px rgba(0,0,0,0.25)"};
@@ -94,7 +87,7 @@ const ModernPieChart = ({
 }) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
-
+const theme = useTheme();
   const themeColors = propColors || [
     "#3b82f6", // Blue
     "#22c55e", // Green
@@ -139,7 +132,7 @@ if (!data || !Array.isArray(data) || data.length === 0) {
   return (
     <ChartContainer>
       <ChartTitle>{title}</ChartTitle>
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={450}>
         <PieChart>
           <defs>
             {themeColors.map((color, i) => (
@@ -172,13 +165,13 @@ if (!data || !Array.isArray(data) || data.length === 0) {
 
           <Tooltip
             contentStyle={{
-              background: "rgba(30,41,59,0.9)",
-              color: "#f8fafc",
-              borderRadius: "8px",
-              border: "none",
+              background: '#fff',
+              color: theme.mode === 'dark' ? '#f8fafc' : '#1e293b',
+              borderRadius: theme.borderRadius.md,
+              border: theme.shadows.md,
             }}
           />
-          <Legend />
+         
         </PieChart>
       </ResponsiveContainer>
 

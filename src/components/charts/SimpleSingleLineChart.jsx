@@ -28,9 +28,7 @@ const ChartWrapper = styled.div`
     align-items: center;
     padding: ${props => props.theme.spacing?.[5] || '20px'};
     border-radius: ${props => props.theme.borderRadius?.xl || '1.2rem'};
-    background: ${props => props.theme.mode === "dark"
-      ? "linear-gradient(145deg, #0f172a, #1e293b)"
-      : "linear-gradient(145deg, #ffffff, #f1f5f9)"};
+    background: ${props => props.theme.colors.background.primary};
     box-shadow: ${props => props.theme.mode === "dark"
       ? "0 6px 20px rgba(0,0,0,0.6)"
       : "0 6px 20px rgba(0,0,0,0.1)"};

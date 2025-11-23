@@ -26,9 +26,7 @@ const ChartContainer = styled.div(
     min-height: 420px;
     border-radius: ${theme.borderRadius.lg};
     padding: ${theme.spacing?.[6] || '30px'};
-    background: ${theme.mode === "dark"
-      ? "linear-gradient(145deg, #0f172a, #1e293b)"
-      : "linear-gradient(145deg, #ffffff, #f1f5f9)"};
+    background: ${theme.colors.background.primary};
     box-shadow: ${theme.mode === "dark"
       ? "0 6px 25px rgba(0,0,0,0.7)"
       : "0 6px 25px rgba(0,0,0,0.15)"};
