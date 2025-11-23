@@ -28,7 +28,7 @@ export const decorators = [
         <div 
           style={{ 
             padding: '20px', 
-            minHeight: '100vh', 
+            minHeight: '650px', 
             // کینوس کا پس منظر گلوبل تھیم کے مطابق سیٹ کریں
            background: currentTheme.colors?.background?.primary || '#111827'
           }}
