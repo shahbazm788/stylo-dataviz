@@ -269,3 +269,65 @@ src/
 **A:** Yes! All charts are independent and can be used together in the `ChartsGrid`.
 
 ---
+
+
+📜 Licensing 
+
+Stylo DataViz — Free Tier License
+
+The Stylo DataViz (Free Version) is released under the MIT License, allowing developers and organizations to use the components with maximum flexibility.
+
+✔ You Are Allowed To:
+
+Use the library in personal, commercial, and client projects
+
+Modify the source code to fit your needs
+
+Integrate, publish, or bundle the components inside your applications
+
+Distribute modified or unmodified versions
+
+
+⚠ Required Conditions:
+
+You must include the following in all copies or substantial portions of the software:
+
+The original MIT License text, and
+
+The original copyright notice
+
+
+No additional permissions or purchases are required for Free Tier usage.
+
+❗ Important Notice:
+
+This software is provided “as is”, without any express or implied warranty.
+The authors or copyright holders are not liable for:
+
+Claims
+
+Damages
+
+Losses
+
+Or any other liabilities arising from the use of this software
+
+
+🔒 Premium Version (Separate License)
+
+The upcoming Premium Tier (maps, advanced charts, exports, animations, etc.) will follow a commercial license, which includes:
+
+Extended features
+
+Commercial support
+
+Priority issue resolution
+
+Strict redistribution rules
+
+
+Free Tier users can upgrade anytime without changing their existing project’s license terms.
+
+
+---
+
