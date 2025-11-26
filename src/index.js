@@ -1,6 +1,7 @@
 export {default as GradientBarChart} from './components/charts/GradientBarChart.jsx';
 export {default as ModernPieChart} from './components/charts/ModernPieChart.jsx';
 export {default as SimpleSingleLineChart} from './components/charts/SimpleSingleLineChart.jsx';
+export {default as SimpleScatterChart} from './components/charts/SimpleScatterChart.jsx';
 export {baseTheme} from './ui/themes/baseTheme.js';
 export {darkTheme} from './ui/themes/darkTheme.js';
 export {default as DashboardLayout} from './components/DashboardLayout.jsx';

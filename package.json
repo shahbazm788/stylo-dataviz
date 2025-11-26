@@ -1,40 +1,25 @@
 {
   "name": "stylo-dataviz",
-  "private": false,
   "version": "1.0.0",
+  "private": false,
   "type": "module",
   "description": "A modern React-based data visualization UI library using Recharts and Styled-Components.",
-  
+
   "main": "dist/stylo-dataviz.cjs",
-  "module": "dist/stylo-dataviz.js", 
+  "module": "dist/stylo-dataviz.js",
   "exports": {
     ".": {
       "import": "./dist/stylo-dataviz.js",
       "require": "./dist/stylo-dataviz.cjs"
     }
   },
+
   "files": [
     "dist",
     "README.md",
     "LICENSE.md"
   ],
-  
-  "author": {
-    "name": "Muhammad Shahbaz",
-    "email": "shahbazm788@gmail.com",
-    "url": "https://github.com/shahbazm788"
-  },
-  "license": "MIT",
-  
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/shahbazm788/stylo-dataviz.git"
-  },
-  "homepage": "https://github.com/shahbazm788/stylo-dataviz#readme",
-  "bugs": {
-    "url": "https://github.com/shahbazm788/stylo-dataviz/issues"
-  },
-  
+
   "keywords": [
     "react",
     "charts",
@@ -49,28 +34,45 @@
     "enterprise-ui",
     "ui-library"
   ],
-  
+
+  "author": {
+    "name": "Muhammad Shahbaz",
+    "email": "shahbazm788@gmail.com",
+    "url": "https://github.com/shahbazm788"
+  },
+
+  "license": "MIT",
+
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shahbazm788/stylo-dataviz.git"
+  },
+
+  "bugs": {
+    "url": "https://github.com/shahbazm788/stylo-dataviz/issues"
+  },
+
+  "homepage": "https://github.com/shahbazm788/stylo-dataviz#readme",
+
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
-  
+
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "recharts": "^2.0.0",
     "styled-components": "^6.0.0"
   },
-  
+
   "dependencies": {
-    "react-icons": "^5.5.0",
-    "react-is": "^19.2.0"
+    "react-icons": "^5.5.0"
   },
-  
+
   "devDependencies": {
     "@chromatic-com/storybook": "^4.1.3",
     "@eslint/js": "^9.39.1",

@@ -32,7 +32,6 @@ function App() {
     <CustomThemeProvider>
         <LayoutProvider>
             <DashboardLayout>
-                {/* Charts ko children ke taur par pass karein */}
                 <ChartsGrid columns={viewPort <= 1080 ?`100%` : `40% 58%`} >
                 <GradientBarChart title="Gradient Bar Chart" />
                 <ModernPieChart title="Modern Pie Chart" />
