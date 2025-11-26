@@ -30,18 +30,3 @@ const CustomThemeProvider = ({ children }) => {
 export default CustomThemeProvider;
 
 
-
-
-{/*import React from 'react';
-import { ThemeProvider } from 'styled-components';
-import baseTheme from '../themes/baseTheme';
-
-const CustomThemeProvider = ({ children }) => {
-  return (
-    <ThemeProvider theme={baseTheme}>
-      {children}
-    </ThemeProvider>
-  );
-};
-
-export default CustomThemeProvider;*/}
